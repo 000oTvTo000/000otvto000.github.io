@@ -1,0 +1,185 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>oTvTo · 桌面</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#793363;font:14px Tahoma,"Microsoft Yahei",sans-serif;--inset:clamp(16px,5vw,110px);height:100vh;height:100dvh;display:flex;flex-direction:column;background:#ed94c0}
+button{color:inherit;cursor:pointer;font:inherit}
+
+main{flex:1;min-height:0;background:url(桌面定稿-星星草坡.png) 50% 40%/cover no-repeat;position:relative}
+button:hover{filter:brightness(1.08)}button:active,[aria-expanded=true]{box-shadow:inset 0 2px 5px #93286477}
+aside{max-height:98%;overflow:auto;position:absolute;background:linear-gradient(#ffe6f3,#f9a8d0);border-radius:21px;border:2px solid #fff0fb;padding:7px;box-shadow:inset 0 -3px 6px #ce73a5,0 0 18px #ffaaf290;width:min(360px,94vw);top:50%;left:50%;transform:translate(-50%,-50%)}
+aside h3{border-radius:16px;margin:0;padding:5px 9px;justify-content:space-between;font-size:15px}
+section{background:#fffbff;border:1px solid #e59dc2;border-radius:12px;margin:6px 1px 2px;padding:18px;line-height:1.9}
+nav{background:#fff8fc;position:absolute;bottom:0;left:max(var(--inset),env(safe-area-inset-left));width:206px;border-radius:12px 12px 0 0;overflow:hidden;border:2px solid #ec84b8;box-shadow:3px 0 12px #49245955}
+nav b{display:block;background:linear-gradient(90deg,#ee91c2,#ffd7ea);padding:10px}
+nav button{width:100%;padding:11px;text-align:left;background:none;border:0}
+nav button:hover{background:#ffd7eb}
+footer,aside h3{display:flex;align-items:center;gap:10px;background:linear-gradient(#ffedf7,#ffd7eb 16%,#ffbddc 52%,#f6a7cb 82%,#ffcce3);text-shadow:0 1px #fff9}
+aside h3{padding:5px 9px;margin:0;justify-content:space-between;border-radius:16px}
+aside button{border:1px solid #cd689d;border-radius:50%;background:#ffe1ef;width:24px;height:24px}
+footer{flex:none;padding:10px max(var(--inset),env(safe-area-inset-right)) calc(11px + env(safe-area-inset-bottom)) max(var(--inset),env(safe-area-inset-left));box-shadow:inset 0 2px #fff9,inset 0 -2px #d475a577,0 -2px 8px #52294c22;z-index:1}
+footer button,time{display:flex;align-items:center;justify-content:center;gap:7px;height:36px;white-space:nowrap;padding:0 16px;border:1px solid #d978a8;border-radius:9px;background:linear-gradient(#fff7fb,#ffe2f0 25%,#ffb9da 75%,#ffcfe4);box-shadow:inset 0 1px 2px white,0 2px 2px #a53a732b;font-weight:bold;text-shadow:0 1px #fff9}
+button,nav b,aside h3,section b{font-family:inherit;font-size:15px;font-weight:700;line-height:20px;letter-spacing:0}
+#start{padding:0 21px;background:linear-gradient(#fff1fa,#ffcae6 24%,#ff95c6 78%,#ffb8d7)}
+#start span{font-size:20px;color:#fff8cf;text-shadow:0 1px 2px #9e4176,0 0 2px #b46943}
+#help{margin-left:auto;width:38px;background:none;border:none;box-shadow:none;padding:0;filter:drop-shadow(0 2px 1px #9d447542)}
+#help:hover{filter:brightness(1.1)}
+time{font:16px Consolas,monospace;gap:0;background:linear-gradient(#e992ba66,#ffe4efaa);border-color:#db87ae88;box-shadow:inset 0 1px 3px #b35b8a44,0 1px #fff9;overflow:hidden}
+@media(max-width:430px){footer{gap:5px}footer button,#start,time{padding:0 8px;gap:3px}time{gap:0}#help{width:32px}}
+time span{display:inline-block}
+@keyframes roll{from{transform:translateY(90%);opacity:0}}
+@media(prefers-reduced-motion:no-preference){time .roll{animation:roll .3s ease-out}}
+
+body,button{cursor:url(desktop/arrow.svg) 2 2,auto}
+#start,#off{position:relative;width:clamp(76px,22vw,90px);height:34px;padding:0;font:bold 16px SimSun,serif}
+#start span,#off svg{position:absolute;left:6px;width:16px;font-size:16px}
+.apps{position:absolute;inset:15% 8% auto;display:grid;grid-template-columns:repeat(6,1fr);gap:12px 0}
+.app{display:grid;justify-items:center;gap:5px;border:1px solid transparent;background:none;border-radius:6px;padding:5px 0;color:white;text-shadow:1px 1px 2px #261541,0 0 4px #241434;font:bold clamp(15px,1.3vw,19px) SimSun,serif}
+.app img{width:clamp(65px,min(8vw,15vh),123px);filter:drop-shadow(1px 3px 2px #30145561)}
+.app:hover,.app:focus-visible{background:#d3ceff40;border-color:#fff9}
+nav{max-height:100%;overflow:auto}
+nav button{display:flex;align-items:center;gap:10px;padding:6px 12px}
+nav img{width:29px}
+aside{width:min(408px,94vw)}
+section{padding:14px 18px;overflow-wrap:anywhere}
+section b{display:block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 14px;margin:4px 0}dd{margin:0;user-select:all;font-family:Consolas,"Microsoft Yahei",monospace;font-kerning:none;letter-spacing:0}
+small{display:block;font-size:13px;line-height:1.65;color:#87486e;border-top:1px solid #f2cce0;padding-top:10px;margin-top:10px}
+section button{border-radius:7px;width:auto;height:auto;padding:6px 12px;display:flex;align-items:center;gap:10px}
+section img{width:48px}
+@media(max-width:620px){.apps{grid-template-columns:repeat(3,1fr);inset:12% 4% auto;row-gap:5vh}}
+@media(max-height:440px){.apps{top:4%;row-gap:0}.app img{width:15vh}}
+@media(max-width:370px){footer{padding-inline:6px}time{padding:0 4px}#start span,#off svg{left:3px}}
+aside{width:min(440px,95vw)}
+small{text-align:center;line-height:1.75;position:relative}
+small img{position:absolute;right:0;bottom:-5px;width:min(7%,1.8em)}
+.notice::before,.notice::after{content:"!";display:inline-block;width:16px;line-height:16px;margin:0 4px;border-radius:50%;background:linear-gradient(#ff9cc6,#d34681);box-shadow:0 1px 2px #ac467c55,inset 0 1px #ffdcec;color:white;font:bold 13px/16px Tahoma}
+@media(max-width:395px){section{padding:10px 6px;font-size:clamp(12px,3.6vw,14px)}small{font-size:clamp(11px,3.3vw,13px)}.notice::before,.notice::after{margin:0 1px}}
+@media(max-width:459px){small{font-size:min(12px,3vw)}.notice::before,.notice::after{margin:0 1px;width:13px;line-height:13px}}
+@media(max-height:490px){section{padding-block:6px;line-height:1.5}section hr,dl{margin-block:3px}small{padding-top:5px;margin-top:5px;line-height:1.5}}
+</style>
+<main>
+
+<div class="apps"></div>
+<aside hidden role="dialog" aria-labelledby="title"><h3><span id="title"></span><button aria-label="关闭">×</button></h3><section></section></aside>
+<nav hidden><b>★　oTvTo</b><button>？　帮助</button><button>⏻　关机</button></nav>
+</main>
+<footer>
+<button id="start" aria-expanded="false"><span aria-hidden="true">★</span>开始</button>
+<button id="off" title="返回房间"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M10 2v8M5.5 4.7a7 7 0 1 0 9 0"/></svg>关机</button>
+<button id="help" aria-label="帮助" title="使用说明与联系方式"><svg width="36" height="36" viewBox="0 0 36 36"><defs><linearGradient id="bubble" x2="0" y2="1"><stop stop-color="#f4eaff"/><stop offset=".56" stop-color="#b490eb"/><stop offset="1" stop-color="#8857bc"/></linearGradient></defs>
+<path d="M17 3C-1 3 -2 22 10 27L8 33Q14 32 18 28C37 28 38 3 17 3Z" fill="url(#bubble)" stroke="#82519f"/>
+<ellipse cx="16" cy="9" rx="10" ry="4" fill="#fff" opacity=".44"/>
+<path d="M13 12Q13 8 18 8Q23 8 23 12C23 16 18 15 18 19" stroke="#754592" stroke-linecap="round" stroke-width="4" fill="none"/>
+<circle cx="18" cy="23.6" r="2" fill="#754592"/>
+<path d="M13 11Q13 7 18 7Q23 7 23 11C23 15 18 14 18 18" stroke="white" stroke-linecap="round" stroke-width="3.3" fill="none"/><circle cx="18" cy="22.6" r="1.9" fill="white"/></svg></button>
+<time></time></footer>
+<script>
+const q=s=>document.querySelector(s),menu=q('nav'),help=q('aside')
+function toggle(open=false){menu.hidden=!open;q('#start').setAttribute('aria-expanded',open)}
+q('#start').onclick=()=>toggle(menu.hidden)
+
+const names=['关于我','视频作品','新媒体作品','演出作品','设计/插画','联系我','收藏夹','帮助']
+const contacts='<b>联系方式</b><dl><dt>微信</dt><dd>Euphoria_TvT_</dd><dt>邮箱</dt><dd>953488329@qq.com</dd><dt>小红书</dt><dd>-oTvTo- / 佳能练习者</dd><dt>抖音</dt><dd>-oTvTo-</dd></dl><small><img src="desktop/0.png" alt=""><span>这里的每一件作品都是我精心创作的。<br><span class="notice">未经许可，请勿私自保存、录屏、转载或盗用。</span><br>谢谢你的尊重。</span></small>'
+const pages=['<div class="cv"><a href="about/resume.pdf" target="_blank" rel="noopener">查看完整 PDF ↗</a><img src="about/resume.png" alt="任盈盈剪辑简历"></div>','<button onclick="showPage(6)"><img src="desktop/6.png" alt="">收藏夹</button>','新媒体作品正在整理中。','<div class="myfiles"><a href="shows/演出摄影作品集.pdf" data-book><em>PDF</em><strong>演出摄影作品集</strong><span>查看 ↗</span></a></div>','<div class="myfiles"><a href="design/手绘海报设计作品集.pdf" data-book><em>PDF</em><strong>手绘海报设计作品集</strong><span>查看 ↗</span></a></div>',contacts,'精选视频正在整理中。<button onclick="showPage(1)">返回视频作品</button>','<b>使用说明</b>点击「开始」打开菜单，点击「关机」回到房间。<br>点击桌面图标浏览内容。<hr style="border:1px solid #ffe1ee">'+contacts]
+let opener
+function showPage(i){
+ if(i===2){toggle();if(document.querySelector('#ovo'))return;let f=document.createElement('iframe');f.id='ovo';f.title='新媒体作品';f.src='新媒体排版预览/香芋紫六条.html';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:none;z-index:9999';document.body.append(f);f.onload=()=>f.focus();return}
+ if(!help.contains(document.activeElement))opener=menu.contains(document.activeElement)?q('#start'):document.activeElement
+ toggle()
+ q('#title').textContent='★　'+names[i]
+ q('section').innerHTML=pages[i]
+ help.hidden=false;help.scrollTop=0;q('aside button').focus()
+}
+q('#help').onclick=q('nav button').onclick=()=>showPage(7)
+const before=q('nav button')
+names.slice(0,6).forEach((name,i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<img alt="" src="desktop/'+i+'.png">'+name
+ const shortcut=btn.cloneNode(true)
+ shortcut.onclick=btn.onclick=()=>showPage(i)
+ btn.className='app';q('.apps').append(btn);before.before(shortcut)
+})
+q('aside button').onclick=()=>{help.hidden=true;opener?.focus()}
+q('#off').onclick=q('nav button:last-child').onclick=()=>{
+toggle();help.hidden=true
+if(parent===window)location.href='房间与桌面.html'
+else parent.postMessage('power-off','*')
+}
+document.onpointerdown=e=>{if(!e.target.closest('nav,#start'))toggle()}
+document.onkeydown=e=>{if(e.key==='Escape'){if(!menu.hidden)toggle();else if(!help.hidden)q('aside button').click()}}
+function clock(){
+ const t=q('time'),now=new Date(),value=now.toTimeString().slice(0,5),old=t.textContent
+ if(value===old)return
+ t.dateTime=value
+ t.replaceChildren(...Array.from(value,(digit,i)=>{
+ const s=document.createElement('span');s.textContent=digit
+ if(old&&digit!==old[i])s.className='roll'
+ return s
+ }))
+}
+clock();setInterval(clock,1000)
+</script>
+
+<style>.shelf{display:flex;align-items:center;justify-content:space-evenly;gap:6px}.shelf button{flex-direction:column;background:transparent;border:1px solid transparent;color:#713c69;font-size:13px;padding:9px}.shelf button:hover{background:#fce5f5;border-color:#efb3db}.shelf i{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#fff 10%,#9794b1 12%,#edefff 14%,#acafc2 21%,transparent 23%),conic-gradient(#a9aec4,#ebfbff,#b4e1ec,#ffe6c6,#cbc1dd,#fafcff,#abd4df,#eeceeb,#a9aec4);box-shadow:inset 0 0 0 1px #68718f77,0 2px 3px #32345842}.shelf button:last-child i{filter:hue-rotate(100deg)}#ovo{position:fixed;inset:0;width:100%;height:100%;z-index:9999;border:none}</style>
+<script>
+pages[1]="<div class=\"shelf\"><button onclick=\"showPage(6)\"><img src=\"desktop/6.png\" alt=\"\">收藏夹</button><button class=\"album\" onclick=\"watch(1)\"><span class=\"case\"><span class=\"print\"><img src=\"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E4%BD%A0%E5%A5%BD%E7%AF%B7%E5%8F%8B1080-封面.jpg\" alt=\"\" onerror=\"this.remove()\"><i></i></span><span class=\"strip\">OVO VIDEO <em>01</em></span></span><span class=\"caption\"><strong>你好篷友</strong><small>35:01</small></span></button><button class=\"album\" onclick=\"watch(2)\"><span class=\"case\"><span class=\"print\"><img src=\"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E6%A2%A6%E7%9A%84%E6%B2%B3%E6%B5%81-封面.jpg\" alt=\"\" onerror=\"this.remove()\"><i></i></span><span class=\"strip\">OVO VIDEO <em>02</em></span></span><span class=\"caption\"><strong>梦的河流</strong><small>24:45</small></span></button><button class=\"album\" onclick=\"watch(3)\"><span class=\"case\"><span class=\"print\"><i></i></span><span class=\"strip\">OVO VIDEO <em>03</em></span></span><span class=\"caption\"><strong>第三章</strong><small>27:37</small></span></button><button class=\"album\" onclick=\"watch(5)\"><span class=\"case\"><span class=\"print\"><i></i></span><span class=\"strip\">OVO VIDEO <em>05</em></span></span><span class=\"caption\"><strong>2026麓洲面具节</strong><small>5:59</small></span></button></div>"
+function watch(n){let f=document.createElement('iframe');f.id='ovo';f.title='OVO Video Player';f.allow='fullscreen';f.src='播放器试稿01/横屏.html#'+n;document.body.append(f);f.onload=()=>f.focus()}
+addEventListener('message',e=>{let f=document.querySelector('#ovo');if(f&&e.source===f.contentWindow&&e.data==='close-ovo')f.remove()})
+if(location.hash==='#folder'||location.hash==='#play'){showPage(1);if(location.hash==='#play')watch(1)}
+</script>
+<style>
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.shelf button{width:100%;gap:4px;padding:6px;justify-content:center}
+.shelf button:first-child{grid-column:span 2;flex-direction:row;justify-content:flex-start;background:#ffeaf5;padding:3px 12px}
+.shelf button:first-child img{width:32px}
+.shelf i{position:relative;overflow:hidden;width:clamp(54px,14vh,106px);height:auto;aspect-ratio:1;box-shadow:0 2px 4px #4b335838;display:grid;place-items:center}
+.shelf i img{width:96%;height:96%;position:absolute;object-fit:cover;border-radius:50%}
+.shelf i:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fffafa 8%,#aaa6bb 9%,#efeafb90 11%,transparent 18%),conic-gradient(transparent,#fff4,transparent 31%,transparent 49%,#fff3,transparent 80%)}
+.shelf small{color:#81627b;font:12px Consolas;padding:0;border:0;margin:0}
+aside:has(.shelf){width:min(590px,95vw)}
+.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelf button:first-child{grid-column:1/-1}
+@media(max-width:480px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.shelf .album{min-width:0;padding:5px;gap:7px;--paper:#dbe3f3}
+.album:nth-child(3){--paper:#e4dcf1}.album:nth-child(4){--paper:#c8dfdf}.album:nth-child(5){--paper:#f5dbd2}
+.case{display:block;position:relative;width:min(100%,35vh);padding:3px 3px 3px 6%;border:1px solid #8c8999;border-radius:3px;background:linear-gradient(125deg,#fff,#b3b3bf 40%,#fafafa);box-shadow:0 3px 5px #39234530,inset 0 1px white;overflow:hidden}
+.case:before{content:'';position:absolute;inset:2px auto 2px 1%;width:5%;background:repeating-linear-gradient(90deg,#383542 0 1px,#777486 1px 2px,#383543 2px 3px)}
+.case:after{content:'';position:absolute;inset:0;background:linear-gradient(118deg,#ffffff36,transparent 28%,#fff2 29%,transparent 46%);box-shadow:inset 0 0 0 1px #fffb}
+.print{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:var(--paper);overflow:hidden}
+.shelf .print img{position:absolute;width:100%;height:100%;object-fit:contain;filter:saturate(.88) contrast(.97)}
+.print img+i{display:none}
+.shelf .print i{width:42%;height:auto;border-radius:50%}
+.strip,.caption{display:flex;align-items:center;justify-content:space-between}
+.strip{font:bold 10px/15px Consolas;letter-spacing:1px;padding:0 6px;background:#fff9f1;color:#444156}
+.strip em{font-style:normal}.caption{width:min(100%,35vh);gap:3px;line-height:16px}
+.album:hover .case{transform:translateY(-2px)}.shelf.one{grid-template-columns:1fr}
+@media(max-width:480px){.caption{flex-direction:column;font-size:12px}.shelf{gap:4px}.strip{font-size:8px}}
+</style>
+<script>pages[6]="<div class=\"shelf one\"><button onclick=\"showPage(1)\">‹ 返回视频作品</button><button class=\"album\" onclick=\"watch(4)\"><span class=\"case\"><span class=\"print\"><i></i></span><span class=\"strip\">OVO VIDEO <em>04</em></span></span><span class=\"caption\"><strong>综艺 demo</strong><small>4:33</small></span></button></div>"</script><style>aside:has(.cv){width:min(720px,95vw);max-height:94dvh}aside:has(.cv) section{padding:4px}.cv{text-align:center}.cv a{color:#793363;font-weight:bold}.cv img{display:block;width:100%;height:auto}</style><script>if(location.hash==="#about")showPage(0)</script><style>.myfiles{display:grid;gap:8px}.myfiles a{display:flex;gap:9px;align-items:center;color:#693962;text-decoration:none;background:#fff3fa;border:1px solid #f4c7df;padding:9px 7px;border-radius:9px;font-size:clamp(12px,3.5vw,15px);line-height:1.4}.myfiles a:hover,.myfiles a:focus-visible{background:#ffe1f3;border-color:#be5999}.myfiles em{font: bold 11px monospace;background:#f7c9df;padding:6px 0;width:39px;border-radius:5px;text-align:center}.myfiles a:nth-child(2) em{background:#ffe1ba}.myfiles a:last-child em{background:#d0eff9}.myfiles span{margin-left:auto;white-space:nowrap;font-size:12px}</style><script>if(location.hash==="#about")showPage(0);if(location.hash==="#design")showPage(4);if(location.hash==="#shows")showPage(3)</script><style>
+#folio{width:100vw;max-width:100%;box-sizing:border-box;overflow-x:hidden;position:fixed;inset:0;z-index:10000;background:#271e31;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+#folio header{width:100%;box-sizing:border-box;position:sticky;top:0;background:#ffe4f3;color:#67345a;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;font:bold 15px sans-serif}
+#folio button{width:auto;padding:4px 12px;height:auto;color:#67345a}
+#folio img{min-width:0;box-sizing:border-box;display:block;width:100%;max-width:1280px;margin:0 auto 5px;height:auto}
+#folio.design img{max-width:820px}
+</style><script>
+function openBook(a){
+ const folder=a.getAttribute('href').split('/')[0],box=document.createElement('div')
+ box.id='folio';box.className=folder;box.tabIndex=0;box.setAttribute('role','dialog')
+ box.innerHTML='<header>'+a.querySelector('strong').textContent+'<button>返回 ×</button></header>'
+ const close=()=>{box.remove();a.focus()}
+ box.querySelector('button').onclick=close
+ box.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();close()}}
+ for(let i=1;i<=(folder==='shows'?25:1);i++){
+ const pic=new Image();pic.alt='第 '+i+' 页';pic.loading=i>2?'lazy':'eager';pic.src=folder+'/'+i+'.jpg';pic.style.aspectRatio=folder==='shows'?'16/9':'1179/14469';box.append(pic)}
+ document.body.append(box);box.focus()
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-book]');if(a){e.preventDefault();openBook(a)}})
+if(['#photoPreview','#posterPreview'].includes(location.hash)){showPage(location.hash==='#photoPreview'?3:4);openBook(document.querySelector('a[data-book]'))}
+</script>
+<style>.app img{aspect-ratio:1;object-fit:contain}.app.archive img{padding:7%;box-sizing:border-box}.app:last-child{grid-column:1/-1;justify-self:center;min-width:14%}</style>
+<script>
+names[8]='资料库';pages[8]='<div style="text-align:center;padding:24px"><img src="desktop/archive.png" width="68"><p>PPT　·　图片　·　超短视频</p>作品整理中</div>';
+const archiveBtn=document.createElement('button');archiveBtn.className='app archive';archiveBtn.innerHTML='<img src="desktop/archive.png" alt="">资料库';archiveBtn.onclick=()=>showPage(8);document.querySelector('.apps').lastElementChild.before(archiveBtn);
+const archiveMenu=archiveBtn.cloneNode(true);archiveMenu.className='';archiveMenu.onclick=archiveBtn.onclick;before.before(archiveMenu)
+</script>

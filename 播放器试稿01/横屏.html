@@ -1,0 +1,132 @@
+<!doctype html><meta charset=utf-8>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e8e6;display:grid;grid-template-columns:repeat(2,656px);gap:26px 32px;padding:28px 32px 36px;color:#373d49;font:14px Tahoma,Arial}label,header,footer,.row,aside{display:flex;align-items:center}
+label{gap:11px;font:600 15px "Microsoft YaHei";margin:0 0 11px}label b{font:bold 16px Consolas}label i{width:50px;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--b))}label small{font:12px Consolas;letter-spacing:2px;color:#696972;margin-left:auto}
+article{border-radius:7px 7px 4px 4px;overflow:hidden;background:linear-gradient(105deg,var(--a),var(--b));padding:0 4px 4px;border:1px solid #343945b5;box-shadow:inset 0 1px 1px #fffd,inset 0 -1px 1px #0003,0 6px 12px #30284721;color:var(--ink)}
+header{height:29px;font:bold 13px Tahoma;gap:7px;text-shadow:0 1px #fff8;padding-left:4px}header span{opacity:.75;font:12px Consolas}
+.disc{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#454961 10%,#fff 13%,#8889 24%,transparent 26%),conic-gradient(#fff,#afdbe3,#fdf2bd,#bcbacc,#fff,#ebcce3,#aac1cb,#fff);border:1px solid #4c5267;box-shadow:0 1px #fff7}
+main{position:relative;height:363px;overflow:hidden;box-shadow:0 1px #fffd,0 -1px #354058;background:#1d2330}
+main:before{content:'';position:absolute;inset:0;background:url('../首页云丘无花.png') center/cover;filter:saturate(.48) brightness(.84) sepia(.15)}
+main img{position:absolute;width:49px;right:20%;top:13%;opacity:.56}main small{position:absolute;left:11%;bottom:24%;color:#fff;opacity:.24;font:11px Arial;text-shadow:0 1px 2px #222}
+footer{height:60px;flex-direction:column;justify-content:center;padding:0 10px;background:linear-gradient(#ffffff6b,#fff2 50%,#00000008);margin:1px -4px -4px}
+.row,aside{width:100%;gap:9px}aside{font:bold 12px Consolas;height:22px} .row{height:33px;padding-bottom:3px}
+u{position:relative;flex:1;height:6px;border-radius:4px;background:#28314969;box-shadow:inset 0 1px 2px #132138a8,0 1px #fff9}
+u:before{content:'';display:block;width:var(--pct,36%);height:100%;background:linear-gradient(#fff9,var(--ink)),var(--b);border-radius:4px}
+u:after,button{border:1px solid #303848ab;background:linear-gradient(#fff,#f5f8ffbd 45%,#ffffff38 51%,#fff9),var(--a);box-shadow:inset 1px 1px 1px white,inset -1px -1px 1px #19223642,0 1px 1px #26355042}
+u:after{position:absolute;content:'';width:9px;height:13px;left:var(--pct,36%);top:50%;transform:translate(-50%,-50%);border-radius:3px}
+button{color:inherit;display:grid;place-items:center;width:33px;height:24px;border-radius:4px;padding:0}
+button.play{width:42px;height:29px;border-radius:14px}svg{width:16px;height:16px;filter:drop-shadow(0 1px #fffc)}header button{width:20px;height:20px;margin-left:auto} .vol{flex:none;width:72px;--pct:67%;margin-right:9px}.gap{flex:1}.gap:first-child{margin-left:136px}.row{gap:5px}.row>svg{margin-right:4px}
+body{display:grid;grid-template-columns:auto;place-items:center;background:#16183445;height:100dvh;padding:0;overflow:hidden;--a:#a5cfd8;--b:#95a4d1;--ink:#283954}
+article{width:min(94vw,calc((98dvh - 98px)*1.77778 + 10px),1040px);box-shadow:0 14px 55px #22183f66,inset 0 1px 1px white}
+main{width:100%;height:auto;aspect-ratio:16/9;container-type:inline-size;cursor:pointer}
+main:before{display:none}#scene,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#scene{background:url('../首页云丘无花.png') center/cover;filter:saturate(.48) brightness(.84) sepia(.15)}
+#scene.alt{background-position:30% 70%;filter:saturate(.65) brightness(.74) hue-rotate(-28deg) sepia(.28)}
+main small,main img{pointer-events:none;left:0;top:0;right:auto;bottom:auto;user-select:none}
+main img{width:7.5%;filter:drop-shadow(0 1px 2px #241e3755)}
+main small{font:1.64cqw Arial;opacity:.18;white-space:nowrap}
+button{cursor:pointer}button:hover{filter:brightness(1.09)}button:active,button.active{box-shadow:inset 1px 2px 3px #31407766;background:linear-gradient(#92a8c6,#d3e9fc)}
+.row{position:relative;justify-content:center}.row .gap{display:none}.sound,.full,.vol{position:absolute}.sound{right:124px;width:26px}.full{right:0}.vol{right:38px}
+input{appearance:none;background:transparent;cursor:pointer;margin:0;height:20px;min-width:0}
+aside input{flex:1;touch-action:none}input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,#47668a var(--p),#91b6ca var(--p) var(--buffer,0%),#bfc9d9 var(--buffer,0%));border-radius:4px;box-shadow:inset 0 1px 2px #283546aa,0 1px #fff}
+input::-webkit-slider-thumb{appearance:none;margin-top:-5px;width:11px;height:16px;border:1px solid #58677a;border-radius:3px;background:linear-gradient(white,#fff 42%,#b1d0e1 55%,#ecfaff);box-shadow:0 1px 2px #0004}
+article:fullscreen,article.big{width:100vw;height:100dvh;position:fixed;inset:0;border:none;background:#101019;padding:0;border-radius:0}
+:is(article:fullscreen,article.big) header{display:none}
+:is(article:fullscreen,article.big) main{position:absolute;inset:0;margin:auto;width:min(100vw,177.7778dvh);height:auto}
+:is(article:fullscreen,article.big) footer{position:absolute;bottom:0;width:100%;margin:0;background:linear-gradient(110deg,var(--a),var(--b));transition:opacity .2s}
+:is(article:fullscreen,article.big).quiet footer:not(:hover){opacity:0;pointer-events:none}
+@media(max-width:530px),(max-height:370px){.row{justify-content:flex-start;gap:3px}.row button{width:27px}.vol{width:47px;right:25px}.sound{right:85px}.row button.play{width:32px}footer{padding:0 5px}article{min-width:min(94vw,285px)}}
+video[hidden],#scene[hidden]{display:none}@keyframes spin{to{transform:rotate(360deg)}}main.loading:after{content:"";position:absolute;left:50%;top:50%;margin:-16px;width:26px;height:26px;border:3px solid #ffffff50;border-top-color:#fff;border-radius:50%;filter:drop-shadow(0 1px 3px #182334aa);animation:spin .85s linear infinite;pointer-events:none}#quality{font:12px Tahoma,"Microsoft YaHei";color:#304360;background:linear-gradient(#fff,#cedcec);border:1px solid #8296ae;border-radius:5px;box-shadow:inset 0 1px white;height:21px;max-width:103px}footer:focus-within{opacity:1!important;pointer-events:auto!important}</style><body>
+<article><header><div class=disc></div>OVO Video Player<span></span></header>
+<main><div id=scene></div><video preload="auto" playsinline hidden></video><img src="../图标试稿04/OVO-VIDEO.svg"><small>Created by RYY. Please do not save or share without permission.</small></main>
+<footer><aside><time></time><input aria-label="进度" type=range min=0 step=.01><time></time><select id="quality" aria-label="清晰度"><option value="540">540P 流畅</option><option value="original">原画</option></select></aside><div class=row></div></footer></article>
+<script>
+
+let paths={prev:'M3 4h3v16H3z M20 4L7 12l13 8z',next:'M21 4h-3v16h3z M4 4l13 8-13 8z',play:'M6 2l15 10L6 22z',pause:'M5 4h5v16H5zM14 4h5v16h-5z',full:'M2 9V2h7v3H5v4zM15 2h7v7h-3V5h-4zM2 15h3v4h4v3H2zM19 15h3v7h-7v-3h4z',x:'M4 6l2-2 6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6z',sound:'M2 9h5l6-5v16l-6-5H2z M16 8Q21 12 16 16l-1-2q3-2 0-4z M19 5Q27 12 19 19l-1-2Q24 12 18 7z'}
+let icon=n=>'<svg viewBox="0 0 24 24"><path fill="currentColor" d="'+paths[n]+'"/></svg>',btn=n=>'<button class="'+n+'">'+icon(n)+'</button>'
+
+const q=s=>document.querySelector(s),a=q('article'),stage=q('main'),v=q('video'),scene=q('#scene'),seek=q('input'),real=false
+q('header').insertAdjacentHTML('beforeend',btn('x'))
+q('.row').innerHTML=['prev','play','pause','next','sound'].map(btn).join('')+'<input type=range class=vol aria-label="音量" min=0 max=1 step=.01 value=.67>'+btn('full')
+const vol=q('.vol'),tracks=[{"title":"你好篷友","length":2101,"src":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E4%BD%A0%E5%A5%BD%E7%AF%B7%E5%8F%8B1080.mp4","cover":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E4%BD%A0%E5%A5%BD%E7%AF%B7%E5%8F%8B1080-封面.jpg"},{"title":"梦的河流","length":1485,"src":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E6%A2%A6%E7%9A%84%E6%B2%B3%E6%B5%81.mp4","cover":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E6%A2%A6%E7%9A%84%E6%B2%B3%E6%B5%81-封面.jpg"},{"title":"第三章","length":1657,"src":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E7%AC%AC%E4%B8%89%E7%AB%A0.mp4","cover":""},{"title":"综艺 demo","length":273,"src":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E7%BB%BC%E8%89%BAdemo.mp4","cover":""},{"title":"2026麓洲面具节","length":359,"src":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/2026%E9%BA%93%E6%B4%B2%E9%9D%A2%E5%89%A7.mp4","cover":""}]
+let dragging=false,pending=false;let index=0,playing=false,elapsed=0,duration=0,last=performance.now(),origin=last,backup=.67,timer
+function clock(s){return [Math.floor(s/60),Math.floor(s%60)].map(x=>String(x).padStart(2,'0')).join(':')}
+function display(){
+seek.value=elapsed;seek.style.setProperty('--p',100*elapsed/duration+'%')
+q('time').textContent=clock(elapsed);q('time:last-of-type').textContent=clock(duration)
+if(!tracks[index].src)scene.style.transform='scale('+(1.1+.06*Math.sin(elapsed*.09))+') translate('+2*Math.sin(elapsed*.19)+'%,'+1.4*Math.cos(elapsed*.11)+'%)'
+}
+function run(go){
+if(go&&elapsed>=duration)elapsed=0
+playing=go;last=performance.now()
+if(tracks[index].src){if(go)v.play().catch(e=>{if(e.name!=='AbortError'&&tracks[index].src)run(false)});else v.pause()}
+q('.pause').classList.toggle('active',!playing);display()}
+
+const quality=q('#quality'),versions={"你好篷友":{"540":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E4%BD%A0%E5%A5%BD%E7%AF%B7%E5%8F%8B1080_transcode_100020.mp4"},"梦的河流":{"540":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E6%A2%A6%E7%9A%84%E6%B2%B3%E6%B5%81_transcode_100020.mp4"},"第三章":{"540":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E7%AC%AC%E4%B8%89%E7%AB%A0_transcode_100020.mp4"},"综艺 demo":{"540":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/%E7%BB%BC%E8%89%BAdemo_transcode_100020.mp4"},"2026麓洲面具节":{"540":"https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/2026%E9%BA%93%E6%B4%B2%E9%9D%A2%E5%89%A7_transcode_100020.mp4"}}
+let preferred='540',resumeAt=0,active='original'
+function urls(){const t=tracks[index];return {...versions[t.title],original:t.src}}
+function switchTo(key,time,go){
+ const choices=urls()
+ active=quality.value=key
+ resumeAt=time;elapsed=time;pending=dragging=false
+ seek.disabled=true;seek.style.setProperty('--buffer','0%')
+ v.src=choices[key];run(go);bufferStatus()
+}
+quality.onchange=()=>{
+ preferred=quality.value
+ switchTo(preferred,elapsed,playing)
+}
+quality.onkeydown=e=>e.stopPropagation()
+function openDisc(i){
+dragging=pending=false;seek.style.setProperty('--buffer','0%');playing=false;
+index=(i+tracks.length)%tracks.length;let t=tracks[index];elapsed=0;duration=seek.max=t.length
+q('header span').textContent='—　'+t.title;scene.classList.toggle('alt',!!index);scene.hidden=!!t.src;v.hidden=!t.src
+v.poster=t.cover;v.pause();v.removeAttribute('src');v.load();seek.disabled=!!t.src;
+const choices=urls()
+for(const o of quality.options){
+ o.disabled=!choices[o.value]
+ o.textContent=o.value==='original'?'原画':o.value+'P '+(o.disabled?'未接入':'流畅')
+}
+switchTo(choices[preferred]?preferred:choices[540]?'540':'original',0,true)}
+v.onloadedmetadata=()=>{duration=seek.max=v.duration;seek.disabled=false;if(resumeAt)jump(resumeAt);resumeAt=0;display()}
+v.onerror=()=>{bufferStatus();if(active!=="original"){quality.selectedOptions[0].disabled=true;switchTo("original",elapsed,playing);return}if(tracks[index].src){run(false);q('header span').textContent='视频加载失败 · 请检查网络或格式'}};v.onended=()=>run(false)
+function jump(n){elapsed=Math.min(duration,Math.max(0,n));if(tracks[index].src){v.currentTime=elapsed;pending=v.seeking;bufferStatus()}display()}
+
+seek.oninput=()=>{dragging=true;elapsed=+seek.value;display()}
+seek.onchange=()=>{const t=+seek.value;dragging=false;jump(t)}
+seek.onpointercancel=()=>{dragging=false;elapsed=v.currentTime;display()}
+let spinner
+function bufferStatus(){
+ const busy=!v.error&&(pending||playing&&v.readyState<3)
+ if(!busy){clearTimeout(spinner);spinner=null;stage.classList.remove('loading')}
+ else if(!spinner)spinner=setTimeout(()=>stage.classList.add('loading'),240)
+ let end=elapsed
+ for(let i=0;i<v.buffered.length;i++){
+  if(v.buffered.start(i)<=elapsed+.1&&elapsed<=v.buffered.end(i))end=v.buffered.end(i)
+ }
+ seek.style.setProperty('--buffer',(duration?100*end/duration:0)+'%')
+ q('header span').textContent='—　'+tracks[index].title+((pending||playing&&v.readyState<3)&&!v.error?' · 缓冲中…':'')
+}
+v.onseeked=()=>{pending=false;bufferStatus()}
+v.onpause=v.onplay=v.onseeking=v.onloadeddata=v.onprogress=v.onwaiting=v.onplaying=v.oncanplay=()=>{bufferStatus()}
+
+function volume(){v.volume=+vol.value;vol.style.setProperty('--p',100*v.volume+'%');q('.sound').style.opacity=v.volume?1:.45}
+vol.oninput=volume;volume()
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(a.classList.contains('big'))a.classList.remove('big');else if(a.requestFullscreen)a.requestFullscreen().catch(()=>a.classList.add('big'));else a.classList.add('big')}
+function closePlayer(){run(false);if(document.fullscreenElement)document.exitFullscreen();if(parent!==window)parent.postMessage('close-ovo','*');else location.href='../横屏桌面.html#folder'}
+for(let [name,title,action] of [['prev','上一部',()=>openDisc(index-1)],['next','下一部',()=>openDisc(index+1)],['play','播放',()=>run(true)],['pause','暂停',()=>run(false)],['sound','静音 / 恢复',()=>{if(+vol.value){backup=vol.value;vol.value=0}else vol.value=backup;volume()}],['full','切换全屏',full],['x','关闭',closePlayer]]){
+let el=q('.'+name);el.title=title;el.setAttribute('aria-label',title);el.onclick=action}
+stage.onclick=()=>run(!playing)
+document.onpointermove=()=>{a.classList.remove('quiet');clearTimeout(timer);timer=setTimeout(()=>a.classList.add('quiet'),2400)}
+document.onkeydown=e=>{if(e.key==='Escape'){if(a.classList.contains('big'))full();else if(!document.fullscreenElement)closePlayer()}if(e.code==='Space'){e.preventDefault();run(!playing)}if(e.target.tagName!=='INPUT'&&e.key.startsWith('Arrow'))jump(elapsed+(e.key==='ArrowLeft'?-5:5))}
+const logo=q('main img'),note=q('small')
+function loop(now){
+let t=(now-origin)/1000
+if(playing&&!seek.disabled&&!dragging&&!pending){elapsed=tracks[index].src?v.currentTime:Math.min(duration,elapsed+(now-last)/1000);if(elapsed>=duration)run(false);else display()}
+last=now
+logo.style.left=(46+34*Math.cos(.143*t+.48)+8*Math.sin(.42*t))+'%'
+logo.style.top=(43-27*Math.cos(.19*t)+10*Math.sin(.33*t))+'%'
+note.style.top=(46+28*Math.cos(.137*t))+'%';note.style.left=(22-12*Math.cos(.092*t))+'%'
+requestAnimationFrame(loop)}
+openDisc((Number(location.hash.slice(1))||1)-1);requestAnimationFrame(loop)
+</script>

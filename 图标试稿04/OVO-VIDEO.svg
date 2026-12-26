@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 156" width="492" height="312">
+<g fill="white" transform="translate(18 6) skewX(-13) scale(.90 1)">
+<path id="o" fill-rule="evenodd" d="M58 4C-11 4-14 82 53 82C119 82 123 4 58 4ZM56 21C91 21 86 65 54 65C19 65 23 21 56 21Z"/>
+<use href="#o" x="145"/>
+<path d="M49 4H99L127 55L155 4H202L181 20H178L125 93L76 20H49Z"/>
+</g>
+<ellipse cx="123" cy="111" rx="111" ry="13" fill="white" mask="url(#disc)"/>
+<mask id="disc"><rect width="300" height="156" fill="white"/><ellipse cx="123" cy="111" rx="31" ry="5"/></mask>
+<g fill="#fff" fill-rule="evenodd" transform="translate(32 132)">
+<path d="M0 0H6L12 14L18 0H24L15 20H9Z"/>
+<path d="M44 0H49.5V20H44Z"/>
+<path d="M72 0H82C89.8 0 94 3.8 94 10S89.8 20 82 20H72ZM77.5 4.4V15.6H82C86.2 15.6 88.3 13.7 88.3 10S86.2 4.4 82 4.4Z"/>
+<path d="M115 0H134V4.3H120.5V7.9H132.5V12.1H120.5V15.7H134V20H115Z"/>
+<path d="M167 0C174.5 0 179 3.8 179 10S174.5 20 167 20S155 16.2 155 10S159.5 0 167 0ZM167 4.3C163 4.3 160.7 6.4 160.7 10S163 15.7 167 15.7S173.3 13.6 173.3 10S171 4.3 167 4.3Z"/>
+</g></svg>
