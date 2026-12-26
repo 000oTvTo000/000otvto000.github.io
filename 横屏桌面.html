@@ -177,7 +177,7 @@ function openBook(a){
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-book]');if(a){e.preventDefault();openBook(a)}})
 if(['#photoPreview','#posterPreview'].includes(location.hash)){showPage(location.hash==='#photoPreview'?3:4);openBook(document.querySelector('a[data-book]'))}
 </script>
-<style>.app img{aspect-ratio:1;object-fit:contain}.app.archive img{padding:7%;box-sizing:border-box}.app:last-child{grid-column:1/-1;justify-self:center;min-width:14%}</style>
+<style>.app img{aspect-ratio:1;object-fit:contain}.app.archive img{padding:0;box-sizing:border-box}.app:last-child{grid-column:1/-1;justify-self:center;min-width:14%}</style>
 <script>
 names[8]='资料库';pages[8]='<div style="text-align:center;padding:24px"><img src="desktop/archive.png" width="68"><p>PPT　·　图片　·　超短视频</p>作品整理中</div>';
 const archiveBtn=document.createElement('button');archiveBtn.className='app archive';archiveBtn.innerHTML='<img src="desktop/archive.png" alt="">资料库';archiveBtn.onclick=()=>showPage(8);document.querySelector('.apps').lastElementChild.before(archiveBtn);
