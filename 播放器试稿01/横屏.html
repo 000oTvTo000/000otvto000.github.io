@@ -6,7 +6,7 @@ article{border-radius:7px 7px 4px 4px;overflow:hidden;background:linear-gradient
 header{height:29px;font:bold 13px Tahoma;gap:7px;text-shadow:0 1px #fff8;padding-left:4px}header span{opacity:.75;font:12px Consolas}
 .disc{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#454961 10%,#fff 13%,#8889 24%,transparent 26%),conic-gradient(#fff,#afdbe3,#fdf2bd,#bcbacc,#fff,#ebcce3,#aac1cb,#fff);border:1px solid #4c5267;box-shadow:0 1px #fff7}
 main{position:relative;height:363px;overflow:hidden;box-shadow:0 1px #fffd,0 -1px #354058;background:#1d2330}
-main:before{content:'';position:absolute;inset:0;background:url('../首页云丘无花.png') center/cover;filter:saturate(.48) brightness(.84) sepia(.15)}
+main:before{content:'';position:absolute;inset:0;background:linear-gradient(#536288,#222639) center/cover;filter:saturate(.48) brightness(.84) sepia(.15)}
 main img{position:absolute;width:49px;right:20%;top:13%;opacity:.56}main small{position:absolute;left:11%;bottom:24%;color:#fff;opacity:.24;font:11px Arial;text-shadow:0 1px 2px #222}
 footer{height:60px;flex-direction:column;justify-content:center;padding:0 10px;background:linear-gradient(#ffffff6b,#fff2 50%,#00000008);margin:1px -4px -4px}
 .row,aside{width:100%;gap:9px}aside{font:bold 12px Consolas;height:22px} .row{height:33px;padding-bottom:3px}
@@ -20,7 +20,7 @@ body{display:grid;grid-template-columns:auto;place-items:center;background:#1618
 article{width:min(94vw,calc((98dvh - 98px)*1.77778 + 10px),1040px);box-shadow:0 14px 55px #22183f66,inset 0 1px 1px white}
 main{width:100%;height:auto;aspect-ratio:16/9;container-type:inline-size;cursor:pointer}
 main:before{display:none}#scene,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#scene{background:url('../首页云丘无花.png') center/cover;filter:saturate(.48) brightness(.84) sepia(.15)}
+#scene{background:linear-gradient(#536288,#222639) center/cover;filter:saturate(.48) brightness(.84) sepia(.15)}
 #scene.alt{background-position:30% 70%;filter:saturate(.65) brightness(.74) hue-rotate(-28deg) sepia(.28)}
 main small,main img{pointer-events:none;left:0;top:0;right:auto;bottom:auto;user-select:none}
 main img{width:7.5%;filter:drop-shadow(0 1px 2px #241e3755)}
@@ -40,7 +40,10 @@ video[hidden],#scene[hidden]{display:none}@keyframes spin{to{transform:rotate(36
 <article><header><div class=disc></div>OVO Video Player<span></span></header>
 <main><div id=scene></div><video preload="auto" playsinline hidden></video><img src="../图标试稿04/OVO-VIDEO.svg"><small>Created by RYY. Please do not save or share without permission.</small></main>
 <footer><aside><time></time><input aria-label="进度" type=range min=0 step=.01><time></time><select id="quality" aria-label="清晰度"><option value="540">540P 流畅</option><option value="original">原画</option></select></aside><div class=row></div></footer></article>
-<script>
+<style>
+#loadHint{display:none;position:absolute;top:calc(50% + 25px);left:50%;transform:translateX(-50%);font:clamp(11px,2.4cqw,14px)/1.6 "Microsoft YaHei",sans-serif;color:white;background:#161c30bd;padding:3px 10px;border-radius:6px;white-space:nowrap;pointer-events:none}
+main.loading #loadHint{display:block}
+</style><script>
 
 let paths={prev:'M3 4h3v16H3z M20 4L7 12l13 8z',next:'M21 4h-3v16h3z M4 4l13 8-13 8z',play:'M6 2l15 10L6 22z',pause:'M5 4h5v16H5zM14 4h5v16h-5z',full:'M2 9V2h7v3H5v4zM15 2h7v7h-3V5h-4zM2 15h3v4h4v3H2zM19 15h3v7h-7v-3h4z',x:'M4 6l2-2 6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6z',sound:'M2 9h5l6-5v16l-6-5H2z M16 8Q21 12 16 16l-1-2q3-2 0-4z M19 5Q27 12 19 19l-1-2Q24 12 18 7z'}
 let icon=n=>'<svg viewBox="0 0 24 24"><path fill="currentColor" d="'+paths[n]+'"/></svg>',btn=n=>'<button class="'+n+'">'+icon(n)+'</button>'
@@ -81,7 +84,7 @@ function openDisc(i){
 dragging=pending=false;seek.style.setProperty('--buffer','0%');playing=false;
 index=(i+tracks.length)%tracks.length;let t=tracks[index];elapsed=0;duration=seek.max=t.length
 q('header span').textContent='—　'+t.title;scene.classList.toggle('alt',!!index);scene.hidden=!!t.src;v.hidden=!t.src
-v.poster=t.cover;v.pause();v.removeAttribute('src');v.load();seek.disabled=!!t.src;
+if(t.cover&&!matchMedia('(pointer:coarse), (max-width:760px)').matches)v.poster=t.cover;else v.removeAttribute('poster');v.pause();v.removeAttribute('src');v.load();seek.disabled=!!t.src;
 const choices=urls()
 for(const o of quality.options){
  o.disabled=!choices[o.value]
@@ -95,11 +98,17 @@ function jump(n){elapsed=Math.min(duration,Math.max(0,n));if(tracks[index].src){
 seek.oninput=()=>{dragging=true;elapsed=+seek.value;display()}
 seek.onchange=()=>{const t=+seek.value;dragging=false;jump(t)}
 seek.onpointercancel=()=>{dragging=false;elapsed=v.currentTime;display()}
+const hint=document.createElement('div');hint.id='loadHint';hint.setAttribute('role','status');stage.append(hint)
+let slowTimer
 let spinner
 function bufferStatus(){
  const busy=!v.error&&(pending||playing&&v.readyState<3)
- if(!busy){clearTimeout(spinner);spinner=null;stage.classList.remove('loading')}
- else if(!spinner)spinner=setTimeout(()=>stage.classList.add('loading'),240)
+ if(!busy){clearTimeout(slowTimer);clearTimeout(spinner);spinner=null;stage.classList.remove('loading')}
+ else if(!spinner)spinner=setTimeout(()=>{
+ hint.textContent=v.readyState===0&&active==='540'?'加载中（首次约 5–30 秒，弱网可能更久）':'缓冲中…'
+ stage.classList.add('loading')
+ slowTimer=setTimeout(()=>hint.textContent='仍在加载（网络较慢，建议切换至 Wi-Fi）',30000)
+},240)
  let end=elapsed
  for(let i=0;i<v.buffered.length;i++){
   if(v.buffered.start(i)<=elapsed+.1&&elapsed<=v.buffered.end(i))end=v.buffered.end(i)
