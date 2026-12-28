@@ -47,7 +47,8 @@ body.pink article{background:#f8e4f0;--ink:#7c385f;--hi:#ffeff8;--lo:#e8a0c6}
 <div class="num">OVO　/　SHORTS　　01</div>
 <h2>当大幕落下时<br>上海场</h2>
 <div class="tag">喜人奇妙夜巡演</div>
-<p>把不同演员谢幕的瞬间剪在一起，用最后一次鞠躬收住全场的情绪。</p>
+<p>（短视频简介部分后续会更新
+还在努力整理中）</p>
 <dl><dt>作品类型</dt><dd>演出现场剪辑</dd><dt>视频时长</dt><dd>00:31</dd><dt>画面比例</dt><dd>9 : 16</dd></dl>
 <div class="end"><button id="next">下一条　▸</button><div class="sign">RYY / 2026</div></div></div></section>
 <style>
@@ -57,7 +58,7 @@ h2{font:700 25px/1.4 "Microsoft Yahei";margin:18px 0 13px}.tag{background:#f9e2e
 p{line-height:2;margin:23px 0}dl{display:grid;grid-template-columns:84px 1fr;line-height:2.4;border-top:1px dashed #aebdd4;padding-top:15px;font-size:13px}dt{color:#677b9a}dd{margin:0}nav{flex:none;width:114px}footer{padding:7px 4px}
 </style>
 </main>
-<footer><nav><button title="后退 5 秒"><svg viewBox="0 0 24 16"><path d="M12 1L1 8l11 7V1M23 1L12 8l11 7Z"/></svg></button><button title="播放或暂停">Ⅱ</button><button title="前进 5 秒"><svg viewBox="0 0 24 16"><path d="M1 1l11 7-11 7ZM12 1l11 7-11 7Z"/></svg></button></nav></footer></article>
+<footer><nav><button title="后退 5 秒"><svg viewBox="0 0 24 16"><path d="M12 1L1 8l11 7V1M23 1L12 8l11 7Z"/></svg></button><button title="播放或暂停">Ⅱ</button><button title="前进 5 秒"><svg viewBox="0 0 24 16"><path d="M1 1l11 7-11 7ZM12 1l11 7-11 7Z"/></svg></button></nav></footer><div class="updateLine">更多新媒体作品正在整理中&gt;-&lt;</div></article>
 <script>
 document.body.className=location.hash.slice(1)
 document.querySelector('.grid').innerHTML=['上海场','长沙场','营销号教程','模拟营销号'].map((s,i)=>'<figure><img src="'+s+'.webp"><figcaption>'+['上海场','长沙场', '剪辑教程','模拟营销号'][i]+'</figcaption></figure>').join('')
@@ -131,7 +132,7 @@ const labels=Array.from(document.querySelectorAll('.actions>div'),d=>d.lastChild
  $('h2').textContent=title
  $('main section:nth-child(2) aside').firstChild.textContent=title
  $('.tag').textContent=i<2||list[i].id===5?'喜人奇妙夜巡演':list[i].id===4?'HYROX':'新媒体'
- $('.paper p').textContent=i===0?desc:''
+ $('.paper p').textContent=desc
  $('dd').textContent=i<2?'演出现场剪辑':list[i].id===4?'运动现场':'短视频剪辑'
  $('.paper dd:nth-of-type(2)').textContent='—'
  v.onloadedmetadata=()=>{document.querySelector('.paper dd:last-child').textContent=list[i].id===5?'3 : 4':'9 : 16';$('.paper dd:nth-of-type(2)').textContent=new Date(v.duration*1000).toISOString().slice(14,19)}
@@ -149,4 +150,4 @@ function fit(){const a=document.querySelector('article');a.style.setProperty('--
 fit();addEventListener('resize',fit);addEventListener('load',fit)
 document.querySelector('#exit').onclick=()=>parent.postMessage('close-ovo','*')
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('#exit').click()})
-</script>
+</script><style>.updateLine{display:flex;align-items:center;justify-content:center;gap:14px;color:#875c83;font:13px/26px "Microsoft YaHei";letter-spacing:1px;margin:12px auto 0;white-space:nowrap}.updateLine:before,.updateLine:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d59cbc)}.updateLine:after{transform:rotate(180deg)}article .updateLine{color:var(--ink);margin:0 auto 3px;width:90%}.paper p{font:14px/2 "Microsoft YaHei";color:var(--ink);white-space:pre-line}#folio .updateLine{max-width:900px;color:#ffdae9;padding:14px 12px 30px}</style>
