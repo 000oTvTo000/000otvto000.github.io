@@ -37,7 +37,7 @@ article:fullscreen,article.big{width:100vw;height:100dvh;position:fixed;inset:0;
 :is(article:fullscreen,article.big).quiet footer:not(:hover){opacity:0;pointer-events:none}
 @media(max-width:530px),(max-height:370px){.row{justify-content:flex-start;gap:3px}.row button{width:27px}.vol{width:47px;right:25px}.sound{right:85px}.row button.play{width:32px}footer{padding:0 5px}article{min-width:min(94vw,285px)}}
 video[hidden],#scene[hidden]{display:none}@keyframes spin{to{transform:rotate(360deg)}}main.loading:after{content:"";position:absolute;left:50%;top:50%;margin:-16px;width:26px;height:26px;border:3px solid #ffffff50;border-top-color:#fff;border-radius:50%;filter:drop-shadow(0 1px 3px #182334aa);animation:spin .85s linear infinite;pointer-events:none}#quality{font:12px Tahoma,"Microsoft YaHei";color:#304360;background:linear-gradient(#fff,#cedcec);border:1px solid #8296ae;border-radius:5px;box-shadow:inset 0 1px white;height:21px;max-width:103px}footer:focus-within{opacity:1!important;pointer-events:auto!important}</style><body>
-<article><header><div class=disc></div>OVO Video Player<span></span></header>
+<style>header span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#flow3{white-space:nowrap;font:12px 'Microsoft YaHei',sans-serif;margin-left:auto}#flow3 a{color:inherit;text-decoration:none;background:#ffffffa8;border:1px solid #71537355;border-radius:5px;padding:3px 6px;margin-right:3px}#flow3 a:hover{background:white}@media(max-width:580px),(max-height:360px){header:has(#flow3:not([hidden])) .brandText{display:none}}</style><article><header><div class=disc></div><b class="brandText">OVO Video Player</b><span></span><div id="flow3" hidden><a target="_blank" rel="noopener" href="../PPT/index.html#chapter3" onclick="document.querySelector('video').pause()">工作流程预览</a><a download="《第三章》工作流程.pdf" href="../PPT/工作流程/《第三章》工作流程/《第三章》工作流程.pdf">下载 PDF</a></div></header>
 <main><div id=scene></div><video preload="auto" playsinline hidden></video><img src="../图标试稿04/OVO-VIDEO.svg"><small>Created by RYY. Please do not save or share without permission.</small></main>
 <footer><aside><time></time><input aria-label="进度" type=range min=0 step=.01><time></time><select id="quality" aria-label="清晰度"><option value="540">540P 流畅</option><option value="original">原画</option></select></aside><div class=row></div></footer></article>
 <style>
@@ -83,7 +83,7 @@ quality.onkeydown=e=>e.stopPropagation()
 function openDisc(i){
 dragging=pending=false;seek.style.setProperty('--buffer','0%');playing=false;
 index=(i+tracks.length)%tracks.length;let t=tracks[index];elapsed=0;duration=seek.max=t.length
-q('header span').textContent='—　'+displayedTitle(t);scene.classList.toggle('alt',!!index);scene.hidden=!!t.src;v.hidden=!t.src
+q('#flow3').hidden=t.title!=='第三章';q('header span').textContent='—　'+displayedTitle(t);scene.classList.toggle('alt',!!index);scene.hidden=!!t.src;v.hidden=!t.src
 if(t.cover&&!matchMedia('(pointer:coarse), (max-width:760px)').matches)v.poster=t.cover;else v.removeAttribute('poster');v.pause();v.removeAttribute('src');v.load();seek.disabled=!!t.src;
 const choices=urls()
 for(const o of quality.options){
