@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>PPT · 资料库</title>
+<style>*{box-sizing:border-box}body{margin:0;font:14px "Microsoft YaHei",sans-serif;color:#593f66;background:#fff7fc}button,a{font:inherit;color:inherit;cursor:pointer;border:1px solid #d6a1c6;border-radius:6px;text-decoration:none;background:linear-gradient(white,#ffe2f2);padding:8px 13px}button:hover,button[aria-pressed=true]{background:#facce6}button:focus-visible,a:focus-visible{outline:3px solid #9969aa}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px}header{background:linear-gradient(#ffe3f5,#f4bedc);font-weight:bold}header button{margin-left:auto}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;padding:12px}main button{padding:7px;background:white;text-align:left;max-width:340px}main img{width:100%;display:block;margin-bottom:8px}small{display:block;margin:4px 0;color:#816d8c}dialog{width:100%;height:100dvh;max-width:none;max-height:none;border:none;padding:0;background:#191422;color:white}dialog[open]{display:flex;flex-direction:column}dialog img{width:100%;min-width:0;height:0;flex:1;min-height:0;object-fit:contain;touch-action:pan-y}footer{justify-content:center;color:#51304e;font-size:13px}footer span{color:white}footer>*{padding:7px}#label{text-align:center;padding:10px}button:disabled{opacity:.45;cursor:default}#stage{position:relative;overflow:hidden;flex:1;min-height:0}#stage img{position:absolute;inset:0;height:100%}#stage button{position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;background:#15102288;color:white;border:1px solid #ffffff66;width:42px;height:42px;font:30px/38px Arial;padding:0}#left{left:2%}#right{right:2%}#stage button:hover{background:#744467}#stage button:disabled{visibility:hidden}</style>
+<header>资料库<button id="exit">返回桌面 ×</button></header><nav><button>作业 Pre</button><button>工作流程</button><button>静帧</button></nav><main></main>
+<dialog><div id="label"></div><div id="stage"><img alt="幻灯片"><button aria-label="上一张" id="left">‹</button><button aria-label="下一张" id="right">›</button></div><footer><button id="prev">上一页</button><span></span><button id="next">下一页</button><a target="_blank" rel="noopener">PDF ↗</a><button id="close">返回</button></footer></dialog>
+<script>
+const $=s=>document.querySelector(s),d=$('dialog'),pic=$('dialog img'),folders=[...document.querySelectorAll('nav button')],sets=[[['《父亲的葬礼》',25],['初步举证',21],['国际月经简报',11],['媒体文案写作结课汇报',32],['综艺节目结构分析',19]],[['《梦的河流》工作流ppt',38]],[['《第三章》',12],['《梦的河流》',13]]]
+let idx,total,path,x
+function page(n){
+ const old=idx,stage=$('#stage'),gallery=path.startsWith('静帧/')
+ idx=Math.min(total,Math.max(1,n));if(d.open&&idx===old)return
+ $('#left').disabled=!gallery||idx===1
+ $('#right').disabled=!gallery||idx===total
+ $('#prev').textContent=gallery?'上一张':'上一页'
+ $('#next').textContent=gallery?'下一张':'下一页'
+ stage.querySelectorAll('.out').forEach(el=>el.remove())
+ pic.getAnimations().forEach(a=>a.cancel())
+ if(gallery&&d.open&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const clone=pic.cloneNode(),dir=idx>old?100:-100,opt={duration:330,easing:'cubic-bezier(.22,.7,.25,1)'}
+ clone.className='out';clone.setAttribute('aria-hidden','true');stage.prepend(clone)
+ clone.animate([{transform:'translateX(0)'},{transform:'translateX('+(-dir)+'%)'}],opt).onfinish=()=>clone.remove()
+ pic.animate([{transform:'translateX('+dir+'%)'},{transform:'translateX(0)'}],opt)
+ }
+ pic.src=path+idx+'.jpg'
+ if(gallery)for(const j of [idx-1,idx+1])if(j>0&&j<=total)new Image().src=path+j+'.jpg'
+ $('footer span').textContent=idx+' / '+total;$('#prev').disabled=idx===1;$('#next').disabled=idx===total}
+function folder(i){folders.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));$('main').replaceChildren();for(let [title,count] of sets[i]){const root=folders[i].textContent+'/'+title+'/',b=document.createElement('button');b.innerHTML='<img alt="" src="'+root+'1.jpg">'+title+'<small>'+count+(i===2?' 张':' 页')+'</small>';b.onclick=()=>{$('a').style.display=i===2?'none':'';pic.alt=title;total=count;path=root;$('#label').textContent=title;$('a').href=root+title+'.pdf';page(1);d.showModal()};$('main').append(b)}}
+folders.forEach((el,i)=>el.onclick=()=>folder(i));folder(0)
+$('#prev').onclick=()=>page(idx-1);$('#next').onclick=()=>page(idx+1);$('#close').onclick=()=>d.close()
+$('#left').onclick=$('#prev').onclick;$('#right').onclick=$('#next').onclick;$('#exit').onclick=()=>parent.postMessage('close-ovo','*')
+document.onkeydown=e=>{if(d.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();page(idx+(e.key==='ArrowRight'?1:-1))}else if(!d.open&&e.key==='Escape')$('#exit').click()}
+pic.ontouchstart=e=>x=e.touches[0].clientX;pic.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)page(idx+(dx<0?1:-1))}
+</script></html>

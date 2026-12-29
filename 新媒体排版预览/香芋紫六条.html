@@ -42,15 +42,10 @@ body.pink article{background:#f8e4f0;--ink:#7c385f;--hi:#ffeff8;--lo:#e8a0c6}
 <div id="talk"><svg viewBox="0 0 32 32"><path d="M16 2C-2 2 -4 23 12 26L12 31C37 23 36 2 16 2Z"/><path stroke="#4d4552" stroke-linecap="round" stroke-width="3" d="M9 14h.1M16 14h.1M23 14h.1"/></svg>386</div>
 <div><svg viewBox="0 0 32 32"><path d="M16 1L21 11L32 12L24 20L26 31L16 26L6 31L8 20L0 12L11 11Z"/></svg>2,168</div>
 <div><svg viewBox="0 0 32 32"><path d="M18 2L32 15L18 28V21Q8 20 1 29Q1 11 18 9Z"/></svg>9,660</div></div>
-</div></section><section class="info"><aside>作品简介<i>INFO</i></aside>
+</div></section><section class="info"><aside>作品信息<i>INFO</i></aside>
 <div class="paper">
-<div class="num">OVO　/　SHORTS　　01</div>
-<h2>当大幕落下时<br>上海场</h2>
-<div class="tag">喜人奇妙夜巡演</div>
-<p>（短视频简介部分后续会更新
-还在努力整理中）</p>
-<dl><dt>作品类型</dt><dd>演出现场剪辑</dd><dt>视频时长</dt><dd>00:31</dd><dt>画面比例</dt><dd>9 : 16</dd></dl>
-<div class="end"><button id="next">下一条　▸</button><div class="sign">RYY / 2026</div></div></div></section>
+<p>新媒体作品及简介<br>正在火速整理更新中🥺</p>
+<div class="end"><button id="next">下一条　▸</button></div></div></section>
 <style>
 .info{width:282px;display:flex;flex-direction:column}.paper{background:linear-gradient(#fbfcff,#f1f5ff);flex:1;padding:26px 21px;display:flex;flex-direction:column;color:#374769}
 .num,.sign{font:bold 12px Consolas;letter-spacing:1px;color:#6880aa}.sign{margin-top:auto;text-align:right}
@@ -121,28 +116,29 @@ body.honey header{background:linear-gradient(90deg,#f5be6e,#ffda91 65%,#ffe6a0);
 const $=s=>document.querySelector(s),root='https://ovo-works-2026-1575515006.cos.ap-guangzhou.myqcloud.com/'+encodeURIComponent('满舒克hyroxday2')
 const list=['上海场','长沙场','营销号教程','模拟营销号','满舒克 HYROX'].map((name,i)=>({name,src:i===4?root+'.mp4':name+'.mp4',img:i===4?'HYROX抖音.jpeg':name+'.webp'}))
 list.push({name:'以下范上',src:'以下范上.mp4',img:'以下范上.jpeg'})
-list.forEach((item,id)=>item.id=id);list.push(list.splice(2,1)[0]);const grid=$('.grid'),desc=$('.paper p').textContent
+list.forEach((item,id)=>item.id=id);list.push(list.splice(2,1)[0]);
+const grid=$('.grid')
 let cur=0
-grid.innerHTML=list.map((item,i)=>'<figure tabindex="0" role="button"><img src="'+item.img+'"><figcaption>'+item.name+'</figcaption></figure>').join('')
+grid.innerHTML=list.map((item,i)=>'<figure aria-label="'+item.name+'" tabindex="0" role="button"><img src="'+item.img+'"><figcaption>'+String(i+1).padStart(2,'0')+'</figcaption></figure>').join('')
 const labels=Array.from(document.querySelectorAll('.actions>div'),d=>d.lastChild);const counts=labels.map(n=>n.textContent);function select(i){
- cur=i;grid.children[i].scrollIntoView({block:'nearest'});const hideStats=/满舒克|HYROX|营销号教程/i.test(list[i].name);labels.forEach((n,j)=>n.textContent=hideStats?'':j?counts[j]:['11.7万','7486','','—','','1.6万'][list[i].id]);let t=list[i],title=i<2?'当大幕落下时 · '+t.name:list[i].id===4?'满舒克 · HYROX Day 2':t.name
+ cur=i;grid.children[i].scrollIntoView({block:'nearest'});const live=list[i].id<2;const hideStats=/满舒克|HYROX|营销号教程/i.test(list[i].name);labels.forEach((n,j)=>n.textContent=hideStats?'':j?counts[j]:['11.7万','7486','','—','','1.6万'][list[i].id]);let t=list[i],title=live?'当大幕落下时 · '+t.name:list[i].id===4?'满舒克 · HYROX Day 2':t.name
  Array.from(grid.children).forEach((el,j)=>el.classList.toggle('active',j===i))
  $('main aside i').textContent='0'+(i+1)+' / 06'
- $('.num').textContent='OVO　/　SHORTS　　0'+(i+1)
- $('h2').textContent=title
+
+
  $('main section:nth-child(2) aside').firstChild.textContent=title
- $('.tag').textContent=i<2||list[i].id===5?'喜人奇妙夜巡演':list[i].id===4?'HYROX':'新媒体'
- $('.paper p').textContent=desc
- $('dd').textContent=i<2?'演出现场剪辑':list[i].id===4?'运动现场':'短视频剪辑'
- $('.paper dd:nth-of-type(2)').textContent='—'
- v.onloadedmetadata=()=>{document.querySelector('.paper dd:last-child').textContent=list[i].id===5?'3 : 4':'9 : 16';$('.paper dd:nth-of-type(2)').textContent=new Date(v.duration*1000).toISOString().slice(14,19)}
+
+
+
+
+ v.onloadedmetadata=null
  v.onseeked=null;v.poster=t.img;v.src=t.src;v.muted=false;v.play().catch(()=>keys[1].textContent='▶')
 }
 grid.children[0].classList.add('active');$('main aside i').textContent='01 / 06'
 Array.from(grid.children).forEach((el,i)=>{el.onclick=()=>select(i);el.onkeydown=e=>{if(e.key==='Enter')select(i)}})
 $('#next').onclick=()=>select((cur+1)%list.length)
 v.onwaiting=()=>$('.stage').classList.add('busy')
-v.onplaying=v.onerror=v.oncanplay=()=>$('.stage').classList.remove('busy')
+v.onerror=()=>{const item=list[cur];if(item.fallback&&v.src===item.src){v.src=item.fallback;v.play().catch(()=>keys[1].textContent='▶');return}$('.stage').classList.remove('busy')};v.onplaying=v.oncanplay=()=>$('.stage').classList.remove('busy')
 </script>
 
 <style>#exit{margin-left:auto}body{overflow:hidden}article{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1))}</style><script>
